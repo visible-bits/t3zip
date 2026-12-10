@@ -13,7 +13,6 @@ use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Localization\LanguageService;
-use TYPO3\CMS\Core\Messaging\AbstractMessage;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Messaging\FlashMessageService;
 use TYPO3\CMS\Core\Page\PageRenderer;
@@ -60,7 +59,8 @@ class FileUnzipController
         UriBuilder $uriBuilder,
         ResourceFactory $resourceFactory,
         ModuleTemplateFactory $moduleTemplateFactory,
-        ExtensionConfiguration $extConfiguration
+        ExtensionConfiguration $extConfiguration,
+        private readonly FlashMessageService $flashMessageService
     ) {
         $this->iconFactory = $iconFactory;
         $this->uriBuilder = $uriBuilder;
@@ -74,16 +74,14 @@ class FileUnzipController
      *
      * @param string $message
      * @param string $title
-     * @param int $severity
+     * @param ContextualFeedbackSeverity $severity
      */
-    protected function addFlashMessage(string $message, string $title = '', int $severity = -1): void // \TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::INFO = -1
+    protected function addFlashMessage(string $message, string $title = '', ContextualFeedbackSeverity $severity = ContextualFeedbackSeverity::INFO): void
     {
         /** @var FlashMessage $flashMessage */
         $flashMessage = GeneralUtility::makeInstance(FlashMessage::class, $message, $title, $severity, true);
 
-        /** @var FlashMessageService $flashMessageService */
-        $flashMessageService = GeneralUtility::makeInstance(FlashMessageService::class);
-        $defaultFlashMessageQueue = $flashMessageService->getMessageQueueByIdentifier();
+        $defaultFlashMessageQueue = $this->flashMessageService->getMessageQueueByIdentifier();
         $defaultFlashMessageQueue->enqueue($flashMessage);
     }
 
@@ -158,7 +156,7 @@ class FileUnzipController
             $this->addFlashMessage(
                 $message,
                 'ERROR',
-                2, //ContextualFeedbackSeverity::ERROR,
+                ContextualFeedbackSeverity::ERROR,
             );
 
             return "ERROR";

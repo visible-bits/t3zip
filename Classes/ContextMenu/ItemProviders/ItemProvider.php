@@ -23,8 +23,8 @@ use TYPO3\CMS\Backend\ContextMenu\ItemProviders\ProviderInterface;
 use TYPO3\CMS\Core\Resource\Exception\ResourceDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\Folder;
+use TYPO3\CMS\Core\Resource\ProcessedFile;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
 /**
@@ -35,7 +35,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 class ItemProvider extends AbstractProvider implements ProviderInterface
 {
     /**
-     * @var File|Folder|null
+     * @var File|Folder|ProcessedFile|null
      */
     protected $record;
 
@@ -50,6 +50,11 @@ class ItemProvider extends AbstractProvider implements ProviderInterface
             'callbackAction' => 'unzipFile',
         ],
     ];
+
+    public function __construct(private readonly ResourceFactory $resourceFactory)
+    {
+        parent::__construct();
+    }
 
     /**
      * check if the current table is handled by this provider
@@ -66,9 +71,7 @@ class ItemProvider extends AbstractProvider implements ProviderInterface
     {
         parent::initialize();
         try {
-            /** @var ResourceFactory $rf */
-            $rf = GeneralUtility::makeInstance(ResourceFactory::class);
-            $this->record = $rf->retrieveFileOrFolderObject($this->identifier);
+            $this->record = $this->resourceFactory->retrieveFileOrFolderObject($this->identifier);
         } catch (ResourceDoesNotExistException $resourceDoesNotExistException) {
             $this->record = null;
         }
@@ -185,7 +188,7 @@ class ItemProvider extends AbstractProvider implements ProviderInterface
      */
     protected function canBeUnpacked(): bool
     {
-        if ($this->record === null) {
+        if ($this->record === null || $this->record instanceof ProcessedFile) {
             return false;
         }
 
