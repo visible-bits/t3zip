@@ -118,6 +118,14 @@ class ItemProvider extends AbstractProvider implements ProviderInterface
             'data-callback-module' => '@vibi/t3zip/context-menu-actions',
             'data-label_success_head' => $label_success_head,
             'data-label_success_sub' => $label_success_sub,
+            'data-label_error_head' => LocalizationUtility::translate(
+                key: 'tx_t3zip.be.context_menu_label_unzip_error_head',
+                extensionName: 't3zip',
+            ),
+            'data-label_error_sub' => LocalizationUtility::translate(
+                key: 'tx_t3zip.be.context_menu_label_unzip_error_sub',
+                extensionName: 't3zip',
+            ),
         ];
     }
 

@@ -15,6 +15,14 @@
                 <source>Successfuly extracted files</source>
                 <target>Dateien wurden erfolgreich entpackt</target>
             </trans-unit>
+            <trans-unit id="tx_t3zip.be.context_menu_label_unzip_error_head" resname="tx_t3zip.be.context_menu_label_unzip_error_head">
+                <source>Could not unzip file</source>
+                <target>Datei konnte nicht entpackt werden</target>
+            </trans-unit>
+            <trans-unit id="tx_t3zip.be.context_menu_label_unzip_error_sub" resname="tx_t3zip.be.context_menu_label_unzip_error_sub">
+                <source>The unzip request failed. Check the browser console for details.</source>
+                <target>Die Anfrage zum Entpacken ist fehlgeschlagen. Weitere Details stehen in der Browserkonsole.</target>
+            </trans-unit>
             <trans-unit id="tx_t3zip.be.flash_message_extract_folder_exists" resname="tx_t3zip.be.flash_message_extract_folder_exists">
                 <source>Target folder already exists</source>
                 <target>Der Zielordner existiert bereits</target>
