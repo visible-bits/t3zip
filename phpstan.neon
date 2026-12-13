@@ -21,7 +21,7 @@ parameters:
 
     ignoreErrors:
         - identifier: missingType.iterableValue
-        - identifier: missingType.generics
+    #    - identifier: missingType.generics
 
     # Ignore error, mainly due invalid PHP in TYPO3
     #ignoreErrors:
