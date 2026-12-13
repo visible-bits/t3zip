@@ -33,24 +33,15 @@ return RectorConfig::configure()
     ])
     ->withConfiguredRule(ExtEmConfRector::class, [
         ExtEmConfRector::PHP_VERSION_CONSTRAINT => '8.4.0-8.4.99',
-        ExtEmConfRector::TYPO3_VERSION_CONSTRAINT => '12.4.0-13.4.99',
+        ExtEmConfRector::TYPO3_VERSION_CONSTRAINT => '13.4.0-13.4.99',
         ExtEmConfRector::ADDITIONAL_VALUES_TO_BE_REMOVED => []
     ])
     # If you use withImportNames(), you should consider excluding some TYPO3 files.
     ->withSkip([
-        // Keep v12-compatible file type constants.
-        ConstantsToBackedEnumValueRector::class => [
-            __DIR__ . '/packages/timeshift/Configuration/TCA/tx_timeshift_domain_model_timeshift.php',
-        ],
-        ExtEmConfRector::class => [
-            __DIR__ . '/packages/timeshift/ext_emconf.php',
-        ],
         // @see https://github.com/sabbelasichon/typo3-rector/issues/2536
         __DIR__ . '/**/Configuration/ExtensionBuilder/*',
         __DIR__ . '/**/Tests/Unit/*',
         NameImportingPostRector::class => [
-            //'ext_localconf.php', // This line can be removed since TYPO3 11.4, see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/11.4/Important-94280-MoveContentsOfExtPhpIntoLocalScopes.html
-            //'ext_tables.php', // This line can be removed since TYPO3 11.4, see https://docs.typo3.org/c/typo3/cms-core/main/en-us/Changelog/11.4/Important-94280-MoveContentsOfExtPhpIntoLocalScopes.html
             'ClassAliasMap.php',
         ]
     ]);
