@@ -25,13 +25,11 @@
         "typo3/cms-extbase": "^13.4"
     },
     "require-dev": {
-        "phpstan/phpstan": "^2",
-        "phpstan/phpstan-strict-rules": "^2.1",
-        "phpstan/phpstan-deprecation-rules": "^1.1",
         "phpunit/phpunit": "^10.5",
-        "squizlabs/php_codesniffer": "^3.7",
+        "phpstan/phpstan": "^2",
+        "ssch/typo3-rector": "^3",
         "cakephp/cakephp-codesniffer": "^5.0",
-        "ssch/typo3-rector": "^3"
+        "squizlabs/php_codesniffer": "^3.7"
     },
     "config": {
         "allow-plugins": {
