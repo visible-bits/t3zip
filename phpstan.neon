@@ -4,8 +4,6 @@
 
 parameters:
     level: 7
-    checkMissingIterableValueType: false
-    checkGenericClassInNonGenericObjectType: false
     treatPhpDocTypesAsCertain: false
     bootstrapFiles:
         - phpstan_constants.php
@@ -20,6 +18,10 @@ parameters:
     excludePaths:
         - vendor/*
         - Tests
+
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+    #    - identifier: missingType.generics
 
     # Ignore error, mainly due invalid PHP in TYPO3
     #ignoreErrors:

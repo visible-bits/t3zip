@@ -12,6 +12,12 @@
             <trans-unit id="tx_t3zip.be.context_menu_label_unzip_success_sub" resname="tx_t3zip.be.context_menu_label_unzip_success_sub">
                 <source>Successfuly extracted files</source>
             </trans-unit>
+            <trans-unit id="tx_t3zip.be.context_menu_label_unzip_error_head" resname="tx_t3zip.be.context_menu_label_unzip_error_head">
+                <source>Could not unzip file</source>
+            </trans-unit>
+            <trans-unit id="tx_t3zip.be.context_menu_label_unzip_error_sub" resname="tx_t3zip.be.context_menu_label_unzip_error_sub">
+                <source>The unzip request failed. Check the browser console for details.</source>
+            </trans-unit>
             <trans-unit id="tx_t3zip.be.flash_message_extract_folder_exists" resname="tx_t3zip.be.flash_message_extract_folder_exists">
                 <source>Target folder already exists</source>
             </trans-unit>
