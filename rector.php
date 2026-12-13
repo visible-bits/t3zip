@@ -26,7 +26,7 @@ return RectorConfig::configure()
     ])
     # To have a better analysis from PHPStan, we teach it here some more things
     ->withPHPStanConfigs([
-        Typo3Option::PHPSTAN_FOR_RECTOR_PATH
+        Typo3Option::PHPSTAN_FOR_RECTOR_PATH,
     ])
     ->withRules([
         AddVoidReturnTypeWhereNoReturnRector::class,
@@ -34,7 +34,7 @@ return RectorConfig::configure()
     ->withConfiguredRule(ExtEmConfRector::class, [
         ExtEmConfRector::PHP_VERSION_CONSTRAINT => '8.4.0-8.4.99',
         ExtEmConfRector::TYPO3_VERSION_CONSTRAINT => '13.4.0-13.4.99',
-        ExtEmConfRector::ADDITIONAL_VALUES_TO_BE_REMOVED => []
+        ExtEmConfRector::ADDITIONAL_VALUES_TO_BE_REMOVED => [],
     ])
     # If you use withImportNames(), you should consider excluding some TYPO3 files.
     ->withSkip([
@@ -44,5 +44,5 @@ return RectorConfig::configure()
         __DIR__ . '/vendor/*',
         NameImportingPostRector::class => [
             'ClassAliasMap.php',
-        ]
+        ],
     ]);
